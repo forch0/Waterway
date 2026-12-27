@@ -54,6 +54,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
   refs, per-trip capacity enforced by locked counter + check constraint,
   sales cutoff, cancellation releasing held seats, HMAC-SHA256 signed QR
   payloads verifiable offline, idempotent creation on both surfaces
+- `payments` app (phase 10): `PaymentAttempt` with provider abstraction
+  (`providers.py` — cash recorded server-side, external providers behind a
+  registry interface), webhook confirmation endpoint (signature-verified,
+  idempotent on reference), `Refund` records linked to attempts,
+  `CashSession` open/close till reconciliation per counter agent —
+  cash payments require an open till
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)
