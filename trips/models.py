@@ -66,6 +66,11 @@ class Trip(TenantScopedModel, PublicIdMixin):
     capacity = models.PositiveIntegerField(
         help_text="Snapshot of sellable seats — never exceeds vessel cap."
     )
+    sold_count = models.PositiveIntegerField(
+        default=0,
+        help_text="Seats sold/held — incremented under row lock; the "
+        "check constraint below is the concurrency backstop (FR-06).",
+    )
     sales_cutoff_minutes = models.PositiveIntegerField(default=30)
     cancel_reason = models.CharField(max_length=255, blank=True)
     departed_at = models.DateTimeField(null=True, blank=True)
@@ -75,6 +80,10 @@ class Trip(TenantScopedModel, PublicIdMixin):
     class Meta:
         ordering = ["departure_at"]
         constraints = [
+            models.CheckConstraint(
+                condition=models.Q(sold_count__lte=models.F("capacity")),
+                name="trip_sold_within_capacity",
+            ),
             ExclusionConstraint(
                 name="trip_vessel_no_overlap",
                 expressions=[
@@ -82,7 +91,7 @@ class Trip(TenantScopedModel, PublicIdMixin):
                     ("window", RangeOperators.OVERLAPS),
                 ],
                 condition=models.Q(status__in=LIVE_TRIP_STATUSES),
-            )
+            ),
         ]
 
     def save(self, *args, **kwargs):

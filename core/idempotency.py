@@ -33,22 +33,33 @@ def _snapshot(response) -> tuple[int, dict]:
             body = json.loads(response.content)
         except (ValueError, TypeError):
             body = {"detail": "non-json response"}
+    if body:
+        # Normalise to pure JSON — serializer .data may hold UUIDs,
+        # datetimes, Decimals that the JSONField can't store raw.
+        import json
+
+        from django.core.serializers.json import DjangoJSONEncoder
+
+        body = json.loads(json.dumps(body, cls=DjangoJSONEncoder))
     return status, body or {}
 
 
 def idempotent(scope: str):
     def decorator(view_func):
         @functools.wraps(view_func)
-        def wrapper(request, *args, **kwargs):
+        def wrapper(*args, **kwargs):
+            # Works on plain function views (request, ...) and view methods
+            # (self, request, ...) — locate the request dynamically.
+            request = args[0] if hasattr(args[0], "META") else args[1]
             key = request.META.get(HEADER)
             if not key:
-                return view_func(request, *args, **kwargs)
+                return view_func(*args, **kwargs)
 
             existing = IdempotencyKey.objects.filter(scope=scope, key=key).first()
             if existing:
                 return JsonResponse(existing.response_body, status=existing.response_status)
 
-            response = view_func(request, *args, **kwargs)
+            response = view_func(*args, **kwargs)
 
             if response.status_code < 500:
                 status, body = _snapshot(response)

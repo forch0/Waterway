@@ -49,6 +49,11 @@ versioning follows [Semantic Versioning](https://semver.org/).
   per-trip runs with note-required-on-fail rules, corrective actions
   auto-spawned on failure, safety holds that block departure until
   lifted; departure gate applies only where a template is configured
+- `bookings` app (phase 09): guest checkout (no accounts) + counter
+  sales, Booking→many-Tickets→PassengerRecord, unguessable `bk_`/`tk_`
+  refs, per-trip capacity enforced by locked counter + check constraint,
+  sales cutoff, cancellation releasing held seats, HMAC-SHA256 signed QR
+  payloads verifiable offline, idempotent creation on both surfaces
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)
