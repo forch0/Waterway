@@ -92,6 +92,15 @@ versioning follows [Semantic Versioning](https://semver.org/).
   queryable audit log endpoint restricted to owner/dispatcher, and
   `purge_pii` retention command — passenger PII is anonymised past the
   window while operational records stay
+- Request observability: `RequestObservabilityMiddleware` records a
+  Prometheus counter + latency histogram per route (path-normalized to
+  bound label cardinality) and emits one structured JSON log line per
+  request (`waterway.request` logger); `/metrics` scrape endpoint;
+  `/healthz`+`/metrics` excluded from instrumentation (ADR-0008)
+- `ADRS/` — eight architecture decision records covering monolith-vs-
+  services, tenancy enforcement, capacity locking, offline ticket
+  signing, audit design, idempotency replay, the offline consistency
+  model's known failure modes, and in-process metrics
 - Testing + deployment gate (phase 18): threaded concurrency proof —
   5 racers for a 2-seat trip → exactly 2 wins, `sold_count` never
   exceeds capacity, losers get clean validation errors; end-to-end

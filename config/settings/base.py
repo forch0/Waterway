@@ -63,6 +63,7 @@ MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "core.middleware.RequestIDMiddleware",
+    "core.middleware.RequestObservabilityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -172,6 +173,29 @@ REST_FRAMEWORK = {
         "sensitive": "20/minute",
     },
     "EXCEPTION_HANDLER": "core.exceptions.waterway_exception_handler",
+}
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "json": {"()": "core.observability.JsonFormatter"},
+    },
+    "handlers": {
+        "json_console": {
+            "class": "logging.StreamHandler",
+            "formatter": "json",
+        },
+    },
+    "loggers": {
+        # One JSON line per HTTP request — the metrics-free queryable
+        # tail for anything Prometheus can't express (user, tenant, path).
+        "waterway.request": {
+            "handlers": ["json_console"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
 }
 
 APP_VERSION = env("APP_VERSION", default="0.1.0")

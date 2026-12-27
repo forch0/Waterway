@@ -1,10 +1,12 @@
-"""Operational endpoints: health and version."""
+"""Operational endpoints: health, version and metrics."""
 
 import redis
 from django.conf import settings
 from django.db import connections
 from django.db.utils import OperationalError
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
+
+from core.observability import render_prometheus
 
 
 def healthz(request):
@@ -31,3 +33,10 @@ def healthz(request):
 def version(request):
     """API version metadata."""
     return JsonResponse({"name": "waterway", "version": settings.APP_VERSION, "api": "v1"})
+
+
+def metrics(request):
+    """Prometheus scrape endpoint (per-process metrics — see ADR-0008)."""
+    return HttpResponse(
+        render_prometheus(), content_type="text/plain; version=0.0.4; charset=utf-8"
+    )

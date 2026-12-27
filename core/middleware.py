@@ -1,8 +1,16 @@
 """Request middleware: request IDs and operator context resolution."""
 
+import logging
+import time
 import uuid
 
 from operators.models import Operator
+
+from .observability import REQUEST_COUNT, REQUEST_DURATION, normalize_path
+
+request_logger = logging.getLogger("waterway.request")
+
+_UNINSTRUMENTED = ("/healthz", "/metrics")
 
 
 class RequestIDMiddleware:
@@ -44,6 +52,44 @@ class OperatorContextMiddleware:
             return Operator.objects.filter(models_or_slug(ident)).first()
         except ValueError:
             return None
+
+
+class RequestObservabilityMiddleware:
+    """One structured log line + latency histogram per request.
+
+    Runs outermost so timings include the whole middleware stack;
+    ``/healthz`` and ``/metrics`` are excluded — probes are noise.
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        start = time.perf_counter()
+        response = self.get_response(request)
+        if request.path in _UNINSTRUMENTED:
+            return response
+        elapsed = time.perf_counter() - start
+        route = normalize_path(request.path)
+        REQUEST_COUNT.labels(
+            method=request.method, route=route, status=str(response.status_code)
+        ).inc()
+        REQUEST_DURATION.labels(route=route).observe(elapsed)
+        request_logger.info(
+            "request",
+            extra={
+                "context": {
+                    "request_id": getattr(request, "request_id", ""),
+                    "method": request.method,
+                    "route": route,
+                    "status": response.status_code,
+                    "duration_ms": round(elapsed * 1000, 2),
+                    "operator": getattr(getattr(request, "operator", None), "slug", None),
+                    "user_id": getattr(getattr(request, "user", None), "pk", None),
+                }
+            },
+        )
+        return response
 
 
 def models_or_slug(ident: str):

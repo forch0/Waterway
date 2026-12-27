@@ -137,6 +137,11 @@ The parts that make this more than CRUD:
   audits are insert-only. History is never silently rewritten.
 - **Fail-safe sync** — offline events carry client IDs, apply in timestamp
   order, and degrade to visible conflicts rather than corrupting state.
+- **Observable by default** — every request lands in a Prometheus counter +
+  latency histogram (`/metrics`) and a structured JSON log line; route
+  labels are normalized so cardinality stays bounded.
+- **Decisions are documented** — [`ADRS/`](ADRS/) records why each
+  architectural choice won and what was rejected.
 
 ## Architecture
 
@@ -198,7 +203,7 @@ docker compose exec web python manage.py migrate
 docker compose exec web python manage.py seed_demo
 ```
 
-Health check: `GET /healthz` · API root: `/api/v1/`
+Health check: `GET /healthz` · Metrics: `GET /metrics` · API root: `/api/v1/`
 
 ## Roadmap
 
