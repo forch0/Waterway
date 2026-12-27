@@ -33,15 +33,20 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     # Local domain apps are registered here as each docs/backend phase lands.
+    "core",
+    "operators",
+    "audit",
 ]
 
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "core.middleware.RequestIDMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "core.middleware.OperatorContextMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -135,6 +140,7 @@ REST_FRAMEWORK = {
         "ticket-validation": "120/minute",
         "sensitive": "20/minute",
     },
+    "EXCEPTION_HANDLER": "core.exceptions.waterway_exception_handler",
 }
 
 APP_VERSION = env("APP_VERSION", default="0.1.0")

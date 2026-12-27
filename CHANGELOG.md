@@ -8,6 +8,14 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `core` app — `TimeStampedModel`, `TenantScopedModel` with guarded
+  unscoped-evaluation (TENANT_GUARD), `PublicIdMixin`, `IdempotencyKey` +
+  `@idempotent` decorator, `ReferenceData` registry, money helpers,
+  request-ID and operator-context middleware, `OperatorScopedPermission`,
+  uniform `{"error": ...}` exception envelope
+- `audit` app — append-only `AuditEvent` + `audit()` service, read-only admin
+- `operators` app — minimal `Operator` tenant root (extended in phase 04)
+- Nigeria reference data fixture + `seed_reference_data` command
 - Django 5.2 project scaffold (`config/`) with split settings
   (base/dev/test/prod), Celery app, DRF baseline config, `/healthz` and
   `/api/v1/version` endpoints

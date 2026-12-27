@@ -17,3 +17,6 @@ CELERY_TASK_ALWAYS_EAGER = True
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+
+# Refuse unscoped .all() on TenantScopedModel querysets during tests.
+TENANT_GUARD = True

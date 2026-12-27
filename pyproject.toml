@@ -6,7 +6,9 @@ line-length = 100
 select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RUF", "DJ"]
 
 [tool.ruff.lint.per-file-ignores]
-"*/migrations/*" = ["E501"]
+"*/migrations/*" = ["E501", "I001", "RUF012"]
+"*/models.py" = ["RUF012"]
+"*/admin.py" = ["RUF012"]
 "config/settings/*" = ["F403", "F405"]
 "tests/*" = ["S101"]
 

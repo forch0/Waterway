@@ -1,0 +1,50 @@
+[
+  {"model": "core.referencedata", "fields": {"kind": "region", "code": "south_west", "label": "South-West", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "region", "code": "south_south", "label": "South-South", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "region", "code": "south_east", "label": "South-East", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "region", "code": "north_central", "label": "North-Central", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "region", "code": "north_east", "label": "North-East", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "region", "code": "north_west", "label": "North-West", "jurisdiction": "NG"}},
+
+  {"model": "core.referencedata", "fields": {"kind": "document_type", "code": "operator_licence", "label": "Operator licence (NIWA)", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "document_type", "code": "vessel_registration", "label": "Vessel registration", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "document_type", "code": "vessel_inspection", "label": "Vessel inspection certificate", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "document_type", "code": "jetty_approval", "label": "Jetty / terminal approval", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "document_type", "code": "captain_licence", "label": "Captain / boat driver licence", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "document_type", "code": "crew_identification", "label": "Crew identification", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "document_type", "code": "insurance_certificate", "label": "Insurance certificate", "jurisdiction": "NG"}},
+
+  {"model": "core.referencedata", "fields": {"kind": "passenger_category", "code": "adult", "label": "Adult", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "passenger_category", "code": "child", "label": "Child", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "passenger_category", "code": "infant", "label": "Infant", "jurisdiction": "NG"}},
+
+  {"model": "core.referencedata", "fields": {"kind": "vessel_type", "code": "ferry", "label": "Ferry", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "vessel_type", "code": "speedboat", "label": "Speedboat", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "vessel_type", "code": "wooden_boat", "label": "Wooden boat", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "vessel_type", "code": "barge", "label": "Barge", "jurisdiction": "NG"}},
+
+  {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "captain", "label": "Captain", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "deckhand", "label": "Deckhand", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "engineer", "label": "Engineer", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "ticketing_officer", "label": "Ticketing officer", "jurisdiction": "NG"}},
+
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "overloading", "label": "Overloading", "jurisdiction": "NG", "metadata": {"domain": "safety"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "collision", "label": "Collision", "jurisdiction": "NG", "metadata": {"domain": "safety"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "capsize", "label": "Capsize", "jurisdiction": "NG", "metadata": {"domain": "safety"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "mechanical_failure", "label": "Mechanical failure", "jurisdiction": "NG", "metadata": {"domain": "safety"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "weather_hazard", "label": "Weather hazard", "jurisdiction": "NG", "metadata": {"domain": "safety"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "near_miss", "label": "Near miss", "jurisdiction": "NG", "metadata": {"domain": "safety"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "threat", "label": "Suspected threat", "jurisdiction": "NG", "metadata": {"domain": "security"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "robbery", "label": "Robbery", "jurisdiction": "NG", "metadata": {"domain": "security"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "kidnapping", "label": "Kidnapping", "jurisdiction": "NG", "metadata": {"domain": "security"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "missing_passenger", "label": "Missing passenger", "jurisdiction": "NG", "metadata": {"domain": "security"}}},
+  {"model": "core.referencedata", "fields": {"kind": "incident_category", "code": "unauthorised_interference", "label": "Unauthorised interference", "jurisdiction": "NG", "metadata": {"domain": "security"}}},
+
+  {"model": "core.referencedata", "fields": {"kind": "notification_channel", "code": "email", "label": "Email", "jurisdiction": "global"}},
+  {"model": "core.referencedata", "fields": {"kind": "notification_channel", "code": "sms", "label": "SMS", "jurisdiction": "global"}},
+  {"model": "core.referencedata", "fields": {"kind": "notification_channel", "code": "whatsapp", "label": "WhatsApp", "jurisdiction": "global"}},
+
+  {"model": "core.referencedata", "fields": {"kind": "payment_provider", "code": "cash", "label": "Cash", "jurisdiction": "global"}},
+  {"model": "core.referencedata", "fields": {"kind": "payment_provider", "code": "paystack", "label": "Paystack", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "payment_provider", "code": "flutterwave", "label": "Flutterwave", "jurisdiction": "NG"}}
+]
