@@ -8,6 +8,17 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Django 5.2 project scaffold (`config/`) with split settings
+  (base/dev/test/prod), Celery app, DRF baseline config, `/healthz` and
+  `/api/v1/version` endpoints
+- Docker Compose dev environment: web, PostGIS 16, Redis 7, Celery worker
+  and beat; multi-stage non-root Dockerfile
+- Locked dependency sets (`requirements/base|dev|prod.txt`) —
+  pip-audit clean
+- Tooling: ruff, mypy + django-stubs/drf-stubs, pytest + pytest-django,
+  coverage, pre-commit, Makefile
+- CI workflow (GitHub Actions): lint → typecheck → migrations check →
+  tests → dependency audit, with Postgres/Redis services
 - Product Requirements Document v1.2 — operator-first platform scope,
   white-label multi-tenancy, offline strategy, security & privacy model
 - Backend implementation plan — 18 phased engineering documents covering
