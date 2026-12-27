@@ -45,6 +45,10 @@ versioning follows [Semantic Versioning](https://semver.org/).
   cross-trip overlap checks, readiness gate (dispatchable vessel +
   required crew roles from ReferenceData, not hardcoded), schedule
   materialisation honouring days-of-week and dated exceptions
+- `safety` app (phase 08): checklist templates (vessel-type scoped),
+  per-trip runs with note-required-on-fail rules, corrective actions
+  auto-spawned on failure, safety holds that block departure until
+  lifted; departure gate applies only where a template is configured
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)

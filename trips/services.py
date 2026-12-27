@@ -30,8 +30,8 @@ def skipper_role_codes() -> set[str]:
 
 
 def readiness_errors(trip: Trip) -> list[str]:
-    """Why ``trip`` can't go to ``departed``. Safety-checklist gating is
-    added by docs/backend/08."""
+    """Why ``trip`` can't go to ``departed`` (PRD §7.4/§7.5): dispatchable
+    vessel, required crew, passed pre-departure checklist, no open hold."""
     errors = []
     if not trip.vessel.is_dispatchable:
         errors.append("vessel_not_dispatchable")
@@ -45,6 +45,20 @@ def readiness_errors(trip: Trip) -> list[str]:
         missing = required - assigned
         if missing:
             errors.append("missing_required_crew:" + ",".join(sorted(missing)))
+
+    # Safety gates (docs/backend/08). A checklist is required only when the
+    # operator has configured a template for the vessel; an open hold
+    # always blocks departure.
+    from safety.services import resolve_template
+
+    if resolve_template(trip.operator, trip.vessel) is not None:
+        run = getattr(trip, "checklist_run", None)
+        if run is None:
+            errors.append("checklist_not_started")
+        elif run.status != "passed":
+            errors.append(f"checklist_{run.status}")
+    if trip.holds.filter(status="open").exists():
+        errors.append("safety_hold_open")
     return errors
 
 
