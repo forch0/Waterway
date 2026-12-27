@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     "incidents",
     "notifications",
     "offline",
+    "reporting",
     "audit",
 ]
 

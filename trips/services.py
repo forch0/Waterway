@@ -108,20 +108,27 @@ def transition(trip: Trip, to_status: str, *, actor=None, reason="") -> Trip:
     if to_status not in allowed:
         raise ValidationError(f"Cannot transition {trip.status} → {to_status}.")
 
+    # Update only transition-owned fields — a full-instance save here
+    # could clobber concurrent writes like booking's sold_count bump.
+    fields = ["status", "updated_at"]
     if to_status == Trip.Status.DEPARTED:
         errors = readiness_errors(trip)
         if errors:
             raise ValidationError({"readiness": errors})
         trip.departed_at = timezone.now()
+        fields.append("departed_at")
     elif to_status == Trip.Status.ARRIVED:
         trip.arrived_at = timezone.now()
+        fields.append("arrived_at")
     elif to_status == Trip.Status.CLOSED:
         trip.closed_at = timezone.now()
+        fields.append("closed_at")
     elif to_status == Trip.Status.CANCELLED:
         trip.cancel_reason = reason
+        fields.append("cancel_reason")
 
     trip.status = to_status
-    trip.save()
+    trip.save(update_fields=fields)
     return trip
 
 

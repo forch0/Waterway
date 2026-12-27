@@ -86,6 +86,14 @@ versioning follows [Semantic Versioning](https://semver.org/).
   `SyncBatch` push — `batch_id` dedupes the upload, `client_event_id`
   dedupes events across batches (replay returns stored results, never
   re-applies); pull feed = current manifests + revocation list
+- `reporting` app (phase 16): computed operations summary (trips, sales,
+  revenue, boardings, alerts, incidents over a back-and-forward window),
+  per-trip closeout dossier (capacity/boarded/revenue/manifest checksum),
+  queryable audit log endpoint restricted to owner/dispatcher, and
+  `purge_pii` retention command — passenger PII is anonymised past the
+  window while operational records stay
+- `Trip.transition` now updates only transition-owned fields — a
+  full-instance save could clobber concurrent `sold_count` writes
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)
