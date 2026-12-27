@@ -65,6 +65,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
   offline retries idempotent; `Manifest` versioned checksummed snapshots
   (sha256) that supersede on regenerate, revoke for remote invalidation
   (410), download restricted to owner/dispatcher and access-logged
+- `security_operations` app (phase 12): `TripCheckIn` web + feature-phone
+  SMS check-ins via per-assignment unguessable `sms_code`; `OverdueAlert`
+  raised only for departed trips past `arrival_est` + per-operator grace
+  (`OperatorSetting`, default 15m) — never-departed trips can't false-
+  alarm; `arrived_safe` auto-resolves, otherwise human ack/resolve;
+  Celery beat sweep every minute + manual scan endpoint
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)

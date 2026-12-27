@@ -110,8 +110,17 @@ class Trip(TenantScopedModel, PublicIdMixin):
         return f"{self.route} {self.departure_at:%Y-%m-%d %H:%M}"
 
 
+def _new_sms_code() -> str:
+    import secrets
+
+    return secrets.token_hex(4).upper()  # 8 chars, keypad-friendly
+
+
 class TripCrewAssignment(TenantScopedModel):
-    """A crew member bound to a trip with their role snapshot."""
+    """A crew member bound to a trip with their role snapshot.
+
+    ``sms_code`` is the capability token for feature-phone check-ins —
+    crew texts e.g. ``ARRIVED <code>`` (PRD §7.10)."""
 
     trip = models.ForeignKey(Trip, on_delete=models.CASCADE, related_name="crew_assignments")
     crew_member = models.ForeignKey(
@@ -119,6 +128,7 @@ class TripCrewAssignment(TenantScopedModel):
         on_delete=models.CASCADE,
         related_name="trip_assignments",
     )
+    sms_code = models.CharField(max_length=12, unique=True, editable=False, default=_new_sms_code)
 
     class Meta:
         constraints = [

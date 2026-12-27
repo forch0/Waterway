@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "bookings",
     "payments",
     "manifests",
+    "security_operations",
     "audit",
 ]
 
@@ -126,6 +127,12 @@ CELERY_RESULT_BACKEND = env("CELERY_RESULT_BACKEND", default=REDIS_URL)
 CELERY_TASK_ALWAYS_EAGER = env.bool("CELERY_TASK_ALWAYS_EAGER", default=False)
 CELERY_TASK_TIME_LIMIT = env.int("CELERY_TASK_TIME_LIMIT", default=300)
 CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+CELERY_BEAT_SCHEDULE = {
+    "sweep-overdue-trips": {
+        "task": "security_operations.tasks.sweep_overdue_trips",
+        "schedule": 60.0,
+    },
+}
 
 CORS_ALLOWED_ORIGINS = env("CORS_ALLOWED_ORIGINS")
 CSRF_TRUSTED_ORIGINS = env("CSRF_TRUSTED_ORIGINS")
