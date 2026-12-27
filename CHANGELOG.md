@@ -92,6 +92,11 @@ versioning follows [Semantic Versioning](https://semver.org/).
   queryable audit log endpoint restricted to owner/dispatcher, and
   `purge_pii` retention command — passenger PII is anonymised past the
   window while operational records stay
+- Security compliance gate (phase 17): executable threat→control test
+  matrix — login throttling, MFA enforcement on privileged roles,
+  cross-tenant isolation, unguessable public refs, booking idempotency
+  replay, signed manifest revocation, and prod-settings hardening flags
+  asserted from source
 - `Trip.transition` now updates only transition-owned fields — a
   full-instance save could clobber concurrent `sold_count` writes
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
