@@ -32,6 +32,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 - `Terminal` geo fields (decimal lat/lng — GDAL-free; PostGIS upgrade path)
 - `OperatorScopedPermission.read_roles` — per-method role matrix
   (reads open to members, writes gated to owner/dispatcher)
+- `vessels` app (phase 06): fleet registry with `is_dispatchable` rule
+  (active + no open critical defect), document register with
+  in-operator review, crew-reportable defect log
+- `crew` app: `CrewMember` records (no account required — SMS check-in
+  path), optional user link validated against active membership,
+  `CrewCredential` licence register with review workflow
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)

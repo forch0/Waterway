@@ -13,5 +13,7 @@ urlpatterns = [
     path("api/v1/", include("terminals.urls")),
     path("api/v1/", include("routes.urls")),
     path("api/v1/", include("schedules.urls")),
+    path("api/v1/", include("vessels.urls")),
+    path("api/v1/", include("crew.urls")),
     path("admin/", admin.site.urls),
 ]
