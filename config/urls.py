@@ -9,5 +9,6 @@ urlpatterns = [
     path("healthz", views.healthz, name="healthz"),
     path("api/v1/version", views.version, name="api-version"),
     path("api/v1/", include("accounts.urls")),
+    path("api/v1/", include("operators.urls")),
     path("admin/", admin.site.urls),
 ]

@@ -17,6 +17,13 @@ versioning follows [Semantic Versioning](https://semver.org/).
 - `accounts` app — custom `User` (email login), `PlatformUser`,
   `OperatorMembership`, `TerminalAssignment`, `StaffInvitation`
 - `terminals` app — minimal `Terminal` (FK target; extended in phase 05)
+- Operator configuration surface (phase 04): `OperatorDocument` register
+  with platform review workflow, `OperatorBranding` (white-label),
+  `OperatorSetting` key/value config, `EscalationContact` register
+- Platform onboarding APIs: operator create, status state machine
+  (onboarding → active ↔ suspended), document verify/reject
+- `SudoForMutationsMixin` — reads stay open, mutations require re-auth
+  (applied to branding and escalation-contact surfaces)
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)
