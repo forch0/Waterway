@@ -92,6 +92,13 @@ versioning follows [Semantic Versioning](https://semver.org/).
   queryable audit log endpoint restricted to owner/dispatcher, and
   `purge_pii` retention command — passenger PII is anonymised past the
   window while operational records stay
+- Testing + deployment gate (phase 18): threaded concurrency proof —
+  5 racers for a 2-seat trip → exactly 2 wins, `sold_count` never
+  exceeds capacity, losers get clean validation errors; end-to-end
+  operational journey test (dispatch → till → sale → cash → manifest →
+  board → close → dossier → report → reconcile); `seed_demo` command;
+  `manage.py check --deploy` asserted clean under prod settings in CI
+- `SECURE_HSTS_SECONDS` raised to 1 year (deploy-check W004)
 - Security compliance gate (phase 17): executable threat→control test
   matrix — login throttling, MFA enforcement on privileged roles,
   cross-tenant isolation, unguessable public refs, booking idempotency
