@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "payments",
     "manifests",
     "security_operations",
+    "incidents",
     "audit",
 ]
 

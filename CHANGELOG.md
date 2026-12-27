@@ -71,6 +71,11 @@ versioning follows [Semantic Versioning](https://semver.org/).
   (`OperatorSetting`, default 15m) — never-departed trips can't false-
   alarm; `arrived_safe` auto-resolves, otherwise human ack/resolve;
   Celery beat sweep every minute + manual scan endpoint
+- `incidents` app (phase 13): `Incident` restricted reporting —
+  unverified reports explicitly become *verified incidents* (who/when
+  kept), resolve/dismiss lifecycle, owner/dispatcher reads only;
+  `RouteNotice` public feed — expiry is required and expired/unpublished
+  notices never leak; white-label unauthenticated public endpoint
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)

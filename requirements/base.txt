@@ -19,6 +19,9 @@ pillow==11.3.0
 prompt_toolkit==3.0.53
 psycopg-binary==3.2.13
 psycopg==3.2.13
+# Fallback driver — Django uses it when psycopg3's binary is unavailable
+# (e.g. Windows Application Control blocking psycopg_binary DLLs).
+psycopg2-binary==2.9.13
 python-dateutil==4.0.0
 redis==5.2.1
 sqlparse==0.6.1
