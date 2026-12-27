@@ -60,6 +60,11 @@ versioning follows [Semantic Versioning](https://semver.org/).
   idempotent on reference), `Refund` records linked to attempts,
   `CashSession` open/close till reconciliation per counter agent —
   cash payments require an open till
+- `manifests` app (phase 11): `BoardingEvent` scans via signed QR —
+  unique (ticket, kind) + `client_event_id` dedupe make replays and
+  offline retries idempotent; `Manifest` versioned checksummed snapshots
+  (sha256) that supersede on regenerate, revoke for remote invalidation
+  (410), download restricted to owner/dispatcher and access-logged
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)
