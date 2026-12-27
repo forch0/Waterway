@@ -23,5 +23,6 @@ urlpatterns = [
     path("api/v1/", include("security_operations.urls")),
     path("api/v1/", include("incidents.urls")),
     path("api/v1/", include("notifications.urls")),
+    path("api/v1/", include("offline.urls")),
     path("admin/", admin.site.urls),
 ]

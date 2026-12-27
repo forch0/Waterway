@@ -82,6 +82,10 @@ versioning follows [Semantic Versioning](https://semver.org/).
   delivery journal with preferred-channel-then-fallback delivery
   (carrier DND scenario covered); Celery task dispatch; wired into
   booking confirmation and overdue-alert escalation contacts
+- `offline` app (phase 15): `SyncDevice` registry with remote revocation;
+  `SyncBatch` push — `batch_id` dedupes the upload, `client_event_id`
+  dedupes events across batches (replay returns stored results, never
+  re-applies); pull feed = current manifests + revocation list
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)
