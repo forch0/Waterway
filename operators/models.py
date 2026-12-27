@@ -124,6 +124,11 @@ class EscalationContact(TenantScopedModel):
     records out-of-band confirmation by platform staff (§11.3).
     """
 
+    operator = models.ForeignKey(
+        "operators.Operator",
+        on_delete=models.CASCADE,
+        related_name="escalation_contacts",
+    )
     name = models.CharField(max_length=255)
     phone = models.CharField(max_length=32)
     email = models.EmailField(blank=True)

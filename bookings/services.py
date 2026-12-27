@@ -113,11 +113,32 @@ def create_booking(
 
 @transaction.atomic
 def confirm_booking(booking: Booking) -> Booking:
-    """Mark a pending booking paid+confirmed (called by payments, 10)."""
+    """Mark a pending booking paid+confirmed (called by payments, 10).
+
+    Fires the ``booking_confirmed`` notification to the booking contact —
+    delivery failure never breaks confirmation (side-effect only)."""
     if booking.status != Booking.Status.PENDING:
         raise ValidationError(f"Cannot confirm a {booking.status} booking.")
     booking.status = Booking.Status.CONFIRMED
     booking.save(update_fields=["status", "updated_at"])
+    try:
+        from notifications.services import notify
+
+        notify(
+            operator=booking.operator,
+            code="booking_confirmed",
+            context={
+                "booking_ref": booking.public_ref,
+                "departure": booking.trip.departure_at.isoformat(),
+                "tickets": str(booking.tickets.count()),
+            },
+            recipient_phone=booking.contact_phone,
+            related=booking,
+        )
+    except Exception:
+        import logging
+
+        logging.getLogger(__name__).exception("booking_confirmed notify failed")
     return booking
 
 

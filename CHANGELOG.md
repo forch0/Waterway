@@ -76,6 +76,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
   kept), resolve/dismiss lifecycle, owner/dispatcher reads only;
   `RouteNotice` public feed — expiry is required and expired/unpublished
   notices never leak; white-label unauthenticated public endpoint
+- `notifications` app (phase 14): registered template codes as the
+  quiet-content boundary (operators override wording, can't invent
+  codes); `NotificationTemplate` white-label overrides; `Notification`
+  delivery journal with preferred-channel-then-fallback delivery
+  (carrier DND scenario covered); Celery task dispatch; wired into
+  booking confirmation and overdue-alert escalation contacts
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)

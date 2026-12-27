@@ -118,8 +118,33 @@ def detect_overdue(now=None) -> list[OverdueAlert]:
         ).exists():
             continue
         alert = OverdueAlert.objects.create(operator=trip.operator, trip=trip)
+        _notify_escalation_contacts(trip, alert)
         alerts.append(alert)
     return alerts
+
+
+def _notify_escalation_contacts(trip: Trip, alert: OverdueAlert) -> None:
+    """Ping the operator's escalation contacts — human-in-the-loop: we
+    alert *people*, we never auto-dispatch (PRD §7.10)."""
+    from notifications.services import notify
+
+    for contact in trip.operator.escalation_contacts.all():
+        try:
+            notify(
+                operator=trip.operator,
+                code="overdue_alert",
+                context={
+                    "trip_ref": trip.public_ref,
+                    "contact_name": contact.name,
+                },
+                recipient_phone=contact.phone,
+                recipient_email=contact.email,
+                related=alert,
+            )
+        except Exception:
+            import logging
+
+            logging.getLogger(__name__).exception("overdue_alert notify failed")
 
 
 @transaction.atomic

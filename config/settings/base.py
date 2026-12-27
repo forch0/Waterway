@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     "manifests",
     "security_operations",
     "incidents",
+    "notifications",
     "audit",
 ]
 
