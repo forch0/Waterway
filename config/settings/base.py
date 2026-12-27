@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     "operators",
     "accounts",
     "terminals",
+    "routes",
+    "schedules",
     "audit",
 ]
 

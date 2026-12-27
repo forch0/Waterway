@@ -10,5 +10,8 @@ urlpatterns = [
     path("api/v1/version", views.version, name="api-version"),
     path("api/v1/", include("accounts.urls")),
     path("api/v1/", include("operators.urls")),
+    path("api/v1/", include("terminals.urls")),
+    path("api/v1/", include("routes.urls")),
+    path("api/v1/", include("schedules.urls")),
     path("admin/", admin.site.urls),
 ]

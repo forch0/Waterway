@@ -24,6 +24,14 @@ versioning follows [Semantic Versioning](https://semver.org/).
   (onboarding → active ↔ suspended), document verify/reject
 - `SudoForMutationsMixin` — reads stay open, mutations require re-auth
   (applied to branding and escalation-contact surfaces)
+- `routes` app (phase 05): `Route` (unique operator endpoints, dormant
+  `RouteStop` segment schema), `FareRule` with effective-dating overlap
+  validation
+- `schedules` app: `ServiceSchedule` weekly templates (portable JSON
+  `days_of_week`) + `ScheduleException` dated cancellations
+- `Terminal` geo fields (decimal lat/lng — GDAL-free; PostGIS upgrade path)
+- `OperatorScopedPermission.read_roles` — per-method role matrix
+  (reads open to members, writes gated to owner/dispatcher)
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)

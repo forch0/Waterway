@@ -6,13 +6,16 @@ URL kwarg), requires an *active* membership in that operator — or platform
 staff — and enforces ``required_roles`` against the membership role.
 """
 
-from rest_framework.permissions import BasePermission
+from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 from operators.models import Operator
 
 
 class OperatorScopedPermission(BasePermission):
-    # e.g. ("owner", "dispatcher") — may also be set on the view class
+    # e.g. ("owner", "dispatcher") — may also be set on the view class.
+    # ``read_roles`` overrides ``required_roles`` for safe methods, letting
+    # views open reads to all members while gating writes. If a view does
+    # not define ``read_roles``, ``required_roles`` applies to all methods.
     required_roles: tuple[str, ...] = ()
 
     def has_permission(self, request, view) -> bool:
@@ -53,7 +56,11 @@ class OperatorScopedPermission(BasePermission):
         return request.membership
 
     def _role_ok(self, request, view, membership) -> bool:
-        required = getattr(view, "required_roles", None) or self.required_roles
+        fallback = getattr(view, "required_roles", None) or self.required_roles
+        if request.method in SAFE_METHODS:
+            required = getattr(view, "read_roles", fallback)
+        else:
+            required = fallback
         if not required:
             return True
         if getattr(request.user, "platform_role", None) is not None:
