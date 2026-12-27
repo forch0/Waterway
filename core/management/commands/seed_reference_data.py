@@ -1,7 +1,17 @@
-"""Load jurisdictional reference data (Nigeria default set)."""
+"""Seed jurisdictional reference data (Nigeria default set).
 
-from django.core.management import call_command
+Uses ORM ``update_or_create`` rather than ``loaddata`` so the command is
+idempotent and honour auto timestamps — re-running updates labels/metadata
+in place instead of inserting raw fixture rows.
+"""
+
+import json
+from pathlib import Path
+
+from django.apps import apps
 from django.core.management.base import BaseCommand
+
+from core.models import ReferenceData
 
 
 class Command(BaseCommand):
@@ -15,6 +25,30 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
-        fixture = f"reference_data_{options['jurisdiction'].lower()}.json"
-        call_command("loaddata", fixture, app_label="core")
-        self.stdout.write(self.style.SUCCESS(f"Loaded {fixture}"))
+        jurisdiction = options["jurisdiction"].lower()
+        fixture = (
+            Path(apps.get_app_config("core").path)
+            / "fixtures"
+            / f"reference_data_{jurisdiction}.json"
+        )
+        rows = json.loads(fixture.read_text(encoding="utf-8"))
+
+        created = updated = 0
+        for row in rows:
+            fields = row["fields"]
+            _, was_created = ReferenceData.objects.update_or_create(
+                kind=fields["kind"],
+                code=fields["code"],
+                jurisdiction=fields.get("jurisdiction", jurisdiction.upper()),
+                defaults={
+                    "label": fields["label"],
+                    "metadata": fields.get("metadata", {}),
+                    "is_active": fields.get("is_active", True),
+                },
+            )
+            created += was_created
+            updated += not was_created
+
+        self.stdout.write(
+            self.style.SUCCESS(f"{fixture.name}: {created} created, {updated} updated")
+        )

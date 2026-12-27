@@ -14,8 +14,19 @@ versioning follows [Semantic Versioning](https://semver.org/).
   request-ID and operator-context middleware, `OperatorScopedPermission`,
   uniform `{"error": ...}` exception envelope
 - `audit` app — append-only `AuditEvent` + `audit()` service, read-only admin
-- `operators` app — minimal `Operator` tenant root (extended in phase 04)
+- `accounts` app — custom `User` (email login), `PlatformUser`,
+  `OperatorMembership`, `TerminalAssignment`, `StaffInvitation`
+- `terminals` app — minimal `Terminal` (FK target; extended in phase 05)
+- Session auth endpoints: login/logout/me/confirm (sudo), throttled
+- TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
+  enforcing enrolment for privileged identities (owners, platform staff)
+- Sudo re-authentication (`RequireSudo`) gating role/status changes
+- Membership + staff invitation APIs with unguessable `inv_` tokens;
+  invitation accept creates account + active membership atomically
+- `OperatorScopedPermission` resolves operator from URL kwargs and
+  enforces active membership + `required_roles` (platform staff exempt)
 - Nigeria reference data fixture + `seed_reference_data` command
+  (ORM `update_or_create` — idempotent, auto-timestamp safe)
 - Django 5.2 project scaffold (`config/`) with split settings
   (base/dev/test/prod), Celery app, DRF baseline config, `/healthz` and
   `/api/v1/version` endpoints
