@@ -23,7 +23,7 @@
   {"model": "core.referencedata", "fields": {"kind": "vessel_type", "code": "wooden_boat", "label": "Wooden boat", "jurisdiction": "NG"}},
   {"model": "core.referencedata", "fields": {"kind": "vessel_type", "code": "barge", "label": "Barge", "jurisdiction": "NG"}},
 
-  {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "captain", "label": "Captain", "jurisdiction": "NG"}},
+  {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "captain", "label": "Captain", "jurisdiction": "NG", "metadata": {"requires_for_departure": true}}},
   {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "deckhand", "label": "Deckhand", "jurisdiction": "NG"}},
   {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "engineer", "label": "Engineer", "jurisdiction": "NG"}},
   {"model": "core.referencedata", "fields": {"kind": "crew_role", "code": "ticketing_officer", "label": "Ticketing officer", "jurisdiction": "NG"}},

@@ -38,6 +38,13 @@ versioning follows [Semantic Versioning](https://semver.org/).
 - `crew` app: `CrewMember` records (no account required — SMS check-in
   path), optional user link validated against active membership,
   `CrewCredential` licence register with review workflow
+- `trips` app (phase 07): full state machine
+  (scheduled→boarding→ready→departed→arrived→closed, cancellable),
+  vessel double-booking prevented by a Postgres exclusion constraint on
+  a denormalised `tstzrange` window (`btree_gist`), crew assignment with
+  cross-trip overlap checks, readiness gate (dispatchable vessel +
+  required crew roles from ReferenceData, not hardcoded), schedule
+  materialisation honouring days-of-week and dated exceptions
 - Session auth endpoints: login/logout/me/confirm (sudo), throttled
 - TOTP MFA via django-otp: enrol/verify/disable endpoints + middleware
   enforcing enrolment for privileged identities (owners, platform staff)
