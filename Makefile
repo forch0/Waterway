@@ -6,31 +6,31 @@ PIP := .venv/Scripts/pip
 setup: ## create venv and install dev dependencies
 	python -m venv .venv
 	$(PIP) install --upgrade pip
-	$(PIP) install -r requirements/dev.txt
-	cp -n .env.example .env || true
+	$(PIP) install -r backend/requirements/dev.txt
+	cp -n backend/.env.example backend/.env || true
 
 dev: ## run the dev server locally
-	$(PY) manage.py runserver
+	cd backend && ../$(PY) manage.py runserver
 
 test: ## run the test suite
-	$(PY) -m pytest
+	cd backend && ../$(PY) -m pytest
 
 lint: ## lint and check formatting
-	.venv/Scripts/ruff check .
-	.venv/Scripts/ruff format --check .
+	cd backend && ../.venv/Scripts/ruff check .
+	cd backend && ../.venv/Scripts/ruff format --check .
 
 format: ## auto-fix lint and formatting
-	.venv/Scripts/ruff check --fix .
-	.venv/Scripts/ruff format .
+	cd backend && ../.venv/Scripts/ruff check --fix .
+	cd backend && ../.venv/Scripts/ruff format .
 
 types: ## typecheck
-	.venv/Scripts/mypy .
+	cd backend && ../.venv/Scripts/mypy .
 
 audit: ## dependency vulnerability scan
-	.venv/Scripts/pip-audit -r requirements/base.txt
+	.venv/Scripts/pip-audit -r backend/requirements/base.txt
 
 migrate: ## run database migrations
-	$(PY) manage.py migrate
+	cd backend && ../$(PY) manage.py migrate
 
 compose-up: ## full dev environment via docker
 	docker compose up --build

@@ -1,12 +1,12 @@
 services:
   web:
-    build: .
+    build: ./backend
     command: python manage.py runserver 0.0.0.0:8000
     volumes:
-      - .:/app
+      - ./backend:/app
     ports:
-      - "8000:8000"
-    env_file: .env
+      - "8001:8000"
+    env_file: ./backend/.env
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.dev
       DATABASE_URL: postgres://waterway:waterway@db:5432/waterway
@@ -44,11 +44,11 @@ services:
       retries: 10
 
   celery:
-    build: .
+    build: ./backend
     command: celery -A config worker -l info
     volumes:
-      - .:/app
-    env_file: .env
+      - ./backend:/app
+    env_file: ./backend/.env
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.dev
       DATABASE_URL: postgres://waterway:waterway@db:5432/waterway
@@ -60,11 +60,11 @@ services:
         condition: service_healthy
 
   celery-beat:
-    build: .
+    build: ./backend
     command: celery -A config beat -l info
     volumes:
-      - .:/app
-    env_file: .env
+      - ./backend:/app
+    env_file: ./backend/.env
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.dev
       DATABASE_URL: postgres://waterway:waterway@db:5432/waterway

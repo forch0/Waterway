@@ -186,21 +186,30 @@ core/                tenancy, idempotency, money, references
 
 ```
 Waterway/
+├── backend/               # Django/DRF application — config/, domain apps,
+│                          #   tests/, requirements/, Dockerfile, manage.py
+├── frontend/              # React client (upcoming phase)
+├── ADRS/                  # architecture decision records
 ├── docs/                  # internal — PRD & implementation plans (not in repo)
-├── config/                # Django project (planned)
-├── <domain apps>/         # per architecture above (planned)
-├── docker-compose.yml     # dev environment (planned)
-└── README.md
+├── docker-compose.yml     # dev environment (db, redis, web, celery, beat)
+├── Makefile               # setup / dev / test / lint / types / audit
+└── .github/workflows/     # CI — lint, typecheck, migrations, tests, audit
 ```
 
 ## Getting started
 
 ```bash
-# once scaffolded (docs/backend/01)
-cp .env.example .env
+cp backend/.env.example backend/.env
 docker compose up --build
 docker compose exec web python manage.py migrate
 docker compose exec web python manage.py seed_demo
+```
+
+Or locally, without docker:
+
+```bash
+python -m venv .venv && .venv/Scripts/pip install -r backend/requirements/dev.txt
+cd backend && ../.venv/Scripts/python manage.py runserver
 ```
 
 Health check: `GET /healthz` · Metrics: `GET /metrics` · API root: `/api/v1/`

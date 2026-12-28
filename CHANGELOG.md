@@ -8,6 +8,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- Monorepo layout: all Django code under `backend/` (manage.py, config/,
+  domain apps, tests, requirements, pyproject, Dockerfile, .env);
+  `frontend/` stubbed for the upcoming React client. Root Makefile now
+  orchestrates into `backend/`; compose build context/volumes/env_file
+  and CI working-directory repointed; `.env` lives beside `manage.py`
+  (`backend/.env`); web port mapped to 8001 (host 8000 conflict)
 - `pillow` bumped 11.3.0 → 13.0.0 (76 published CVEs); pip-audit CI
   gate carries a documented `--ignore-vuln` for CVE-2026-137940, which
   has no upstream fix in any released version
