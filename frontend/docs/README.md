@@ -46,6 +46,7 @@ Two surfaces, one client codebase:
 | [03-iconography-and-imagery.md](03-iconography-and-imagery.md) | Icon map (lucide), imagery direction, asset inventory |
 | [04-information-architecture.md](04-information-architecture.md) | Personas, sitemap, nav shells, role → page matrix |
 | [05-public-site.md](05-public-site.md) | Every public page, granular spec |
+| [PUBLIC-PAGES.md](PUBLIC-PAGES.md) | Flat inventory of all 23 public URLs + per-page energy/motion budget |
 | [06-portal-shell-and-dashboards.md](06-portal-shell-and-dashboards.md) | Portal chrome + per-role dashboards |
 | [07-operations-pages.md](07-operations-pages.md) | Trips, dispatch board, monitoring, incidents, notices |
 | [08-registry-pages.md](08-registry-pages.md) | Fleet, crew, network, safety, devices, settings |
