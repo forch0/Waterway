@@ -48,6 +48,7 @@ Two surfaces, one client codebase:
 | [05-public-site.md](05-public-site.md) | Every public page, granular spec |
 | [PUBLIC-PAGES.md](PUBLIC-PAGES.md) | Flat inventory of all 23 public URLs + per-page energy/motion budget |
 | [PORTAL-PAGES.md](PORTAL-PAGES.md) | Flat inventory of all 33 /app routes + role access + energy budgets |
+| [ROLE-VIEWS.md](ROLE-VIEWS.md) | Per-role rendered experience — nav, pages, controls, a day in the life |
 | [06-portal-shell-and-dashboards.md](06-portal-shell-and-dashboards.md) | Portal chrome + per-role dashboards |
 | [07-operations-pages.md](07-operations-pages.md) | Trips, dispatch board, monitoring, incidents, notices |
 | [08-registry-pages.md](08-registry-pages.md) | Fleet, crew, network, safety, devices, settings |
