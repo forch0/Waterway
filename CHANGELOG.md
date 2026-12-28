@@ -8,6 +8,9 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `pillow` bumped 11.3.0 → 13.0.0 (76 published CVEs); pip-audit CI
+  gate carries a documented `--ignore-vuln` for CVE-2026-137940, which
+  has no upstream fix in any released version
 - `core` app — `TimeStampedModel`, `TenantScopedModel` with guarded
   unscoped-evaluation (TENANT_GUARD), `PublicIdMixin`, `IdempotencyKey` +
   `@idempotent` decorator, `ReferenceData` registry, money helpers,

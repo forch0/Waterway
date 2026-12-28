@@ -15,7 +15,7 @@ djangorestframework==3.18.3
 gunicorn==23.0.0
 kombu==5.5.4
 packaging==26.4
-pillow==11.3.0
+pillow==13.0.0
 prompt_toolkit==3.0.53
 psycopg-binary==3.2.13
 psycopg==3.2.13
