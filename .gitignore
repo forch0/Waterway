@@ -1,5 +1,6 @@
 # --- Internal documentation (kept private) ---
 docs/
+!frontend/docs/
 
 # --- Secrets ---
 .env
