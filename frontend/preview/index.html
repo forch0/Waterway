@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lagoonline — Lagos, by water</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --deep:#0B2A3F; --deep2:#0E3A52; --deep3:#11455F;
+    --mist:#EAF2F6; --paper:#FBFAF7; --ink:#10212E;
+    --ink-soft:#5B7180; --line:#DDE6EB; --line2:#C9D6DE;
+    --gold:#C29B5C; --foam:#A8CDD9; --sky:#7FB6D4;
+    --teal:#2E8E8E; --amber:#D99A3D; --red:#D45B4E; --green:#3F9E6E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Playfair Display",serif}
+  .it{font-family:"Playfair Display",serif;font-style:italic;font-weight:500}
+  .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+  a{color:inherit;text-decoration:none}
+  svg{display:block}
+
+  /* ══ header — floating on the deep hero ══ */
+  .hero{background:
+    radial-gradient(120% 90% at 50% -10%, var(--deep3) 0%, var(--deep2) 42%, var(--deep) 100%);
+    color:var(--mist);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;opacity:.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009 0.014' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.16  0 0 0 0 0.36  0 0 0 0 0.45  0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23w)'/%3E%3C/svg%3E");
+    background-size:520px;pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(60% 45% at 50% 42%, rgba(168,205,217,.10), transparent 70%)}
+  .hero > *{position:relative;z-index:1}
+
+  header{padding:22px 44px;display:flex;align-items:center}
+  header nav.l{display:flex;gap:26px;font-size:13px;font-weight:500;color:#bcd2dc}
+  header nav.l a:hover{color:#fff}
+  .monogram{position:absolute;left:50%;transform:translateX(-50%)}
+  .monogram svg{opacity:.95}
+  header nav.r{margin-left:auto;display:flex;gap:10px}
+  .hbtn{font-size:12.5px;font-weight:500;padding:9px 18px;border:1px solid rgba(188,210,220,.4);border-radius:999px;color:#dcebf1}
+  .hbtn:hover{border-color:#fff;color:#fff}
+  .hbtn.solid{background:#fff;color:var(--deep);border-color:#fff}
+  .hbtn.solid:hover{background:var(--foam);border-color:var(--foam);color:var(--deep)}
+
+  /* ══ hero content ══ */
+  .hero-c{max-width:980px;margin:0 auto;text-align:center;padding:64px 24px 150px}
+  .kick{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.28em;color:var(--foam);text-transform:uppercase}
+  .hero-c h1{font-weight:500;font-size:clamp(42px,6.4vw,84px);line-height:1.06;margin:26px 0 0;color:#f4f9fb;letter-spacing:-.015em}
+  .hero-c h1 .it{font-weight:500;font-style:italic;color:var(--foam);letter-spacing:-.01em}
+  .vessel-wrap{margin:34px auto 10px;width:340px;max-width:70vw}
+  .hero .edge{display:flex;justify-content:space-between;align-items:center;padding:0 8px;
+    font-family:"JetBrains Mono";font-size:11.5px;color:#7fa6b6;letter-spacing:.06em}
+  .hero .edge span{display:flex;align-items:center;gap:8px}
+  .cta-row{margin-top:36px;display:flex;justify-content:center;gap:14px}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--deep);
+    font-size:13.5px;font-weight:600;padding:13px 26px;border-radius:999px}
+  .cta:hover{background:var(--foam)}
+  .cta.ghost{background:transparent;color:#e8f3f7;border:1px solid rgba(188,210,220,.45)}
+  .cta.ghost:hover{border-color:#fff}
+
+  /* ══ light sections ══ */
+  section{max-width:1160px;margin:0 auto;padding:96px 24px 0}
+  .shead{text-align:center;margin-bottom:52px}
+  .shead .kick{color:var(--teal)}
+  .shead h2{font-weight:500;font-size:clamp(34px,4.4vw,54px);letter-spacing:-.015em;margin-top:18px;color:var(--ink)}
+  .shead h2 .it{color:var(--teal)}
+
+  /* map + corridor cards */
+  .mapwrap{position:relative}
+  .lagoon-map{width:100%;height:auto;display:block}
+  .corr-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:-72px;position:relative;z-index:2;padding:0 40px}
+  .ccard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 26px 24px;
+    box-shadow:0 18px 40px -18px rgba(16,33,46,.14)}
+  .ccard .num{display:flex;align-items:baseline;gap:10px}
+  .ccard .num b{font-family:"Playfair Display";font-style:italic;font-weight:500;font-size:52px;line-height:1;color:var(--ink)}
+  .ccard .num span{font-size:11px;color:var(--ink-soft);letter-spacing:.08em;text-transform:uppercase}
+  .ccard .num .meta{margin-left:auto;font-family:"JetBrains Mono";font-size:11px;color:var(--ink-soft)}
+  .ccard h3{font-size:16.5px;font-weight:600;margin:16px 0 5px}
+  .ccard p{font-size:13px;color:var(--ink-soft);line-height:1.55}
+  .ccard .line-pill{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:11px;
+    font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+  .ccard .line-pill i{width:18px;height:4px;border-radius:2px;display:inline-block}
+
+  /* departures — editorial table */
+  .dep{border-top:1px solid var(--line)}
+  .drow{display:grid;grid-template-columns:120px 1.5fr 1fr 120px 110px 90px;gap:18px;
+    align-items:center;padding:20px 8px;border-bottom:1px solid var(--line)}
+  .drow:hover{background:#fff}
+  .dtime{font-family:"JetBrains Mono";font-size:19px;font-weight:500}
+  .ddest{font-size:15.5px;font-weight:500}
+  .ddest small{display:block;color:var(--ink-soft);font-size:12px;margin-top:2px}
+  .dves{font-size:12.5px;color:var(--ink-soft);font-family:"JetBrains Mono"}
+  .dstat{font-size:13px}
+  .dstat .it{font-size:14.5px}
+  .st-bd{color:var(--amber)} .st-sc{color:#4A8EBB} .st-dp{color:#6B70B8}
+  .st-ar{color:var(--teal)} .st-cn{color:var(--red)}
+  .dfare{font-family:"JetBrains Mono";font-size:14px;text-align:right}
+  .dbook{font-size:12.5px;font-weight:600;color:var(--teal);text-align:right}
+  .dbook:hover{text-decoration:underline;text-underline-offset:3px}
+  .dbook.off{color:var(--line2);pointer-events:none}
+
+  /* notice */
+  .notc{max-width:760px;margin:0 auto;text-align:center}
+  .notc .kicker{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.24em;color:var(--amber);text-transform:uppercase}
+  .notc h3{font-weight:500;font-size:26px;margin:16px 0 12px}
+  .notc h3 .it{color:var(--amber)}
+  .notc p{font-size:14.5px;color:var(--ink-soft);line-height:1.7}
+  .notc a{display:inline-block;margin-top:20px;font-size:13px;font-weight:600;color:var(--teal);
+    border-bottom:1px solid var(--teal);padding-bottom:2px}
+
+  /* footer */
+  footer{background:var(--deep);color:#8fb0bf;margin-top:110px;position:relative;overflow:hidden}
+  footer::before{content:"";position:absolute;inset:0;opacity:.4;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009 0.014' numOctaves='4' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.24  0 0 0 0 0.32  0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url(%23w)'/%3E%3C/svg%3E")}
+  .foot{position:relative;max-width:1160px;margin:0 auto;padding:64px 24px 30px}
+  .foot .wm{font-family:"Playfair Display";font-style:italic;font-size:30px;color:#eaf4f8;font-weight:500}
+  .foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-top:34px}
+  .foot h5{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.2em;color:#6e92a2;text-transform:uppercase;margin-bottom:16px}
+  .foot li{list-style:none;font-size:13.5px;margin-bottom:9px}
+  .foot li a:hover{color:#fff}
+  .foot p{font-size:13px;line-height:1.7;color:#7ea3b2}
+  .foot-bot{position:relative;max-width:1160px;margin:0 auto;padding:18px 24px;border-top:1px solid rgba(188,210,220,.12);
+    display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:10.5px;color:#6e92a2;letter-spacing:.08em}
+
+  @media(max-width:900px){
+    header{padding:18px 20px}
+    header nav.l{display:none}
+    .monogram{position:static;transform:none}
+    .corr-cards{grid-template-columns:1fr;padding:0 10px;margin-top:-40px}
+    .drow{grid-template-columns:80px 1fr 90px;row-gap:6px}
+    .foot-cols{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+  <header>
+    <nav class="l">
+      <a href="#">Timetable</a><a href="#">Fares</a><a href="#">Notices</a><a href="#">Terminals</a>
+    </nav>
+    <a class="monogram" href="#" aria-label="Lagoonline">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none">
+        <circle cx="23" cy="23" r="22" stroke="#A8CDD9" stroke-width="1" opacity=".5"/>
+        <path d="M14 28c2-1.4 4-1.4 6 0s4 1.4 6 0 4-1.4 6 0" stroke="#EAF4F8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M23 14v8l-4 3" stroke="#EAF4F8" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <nav class="r">
+      <a class="hbtn" href="#">Sign in</a>
+      <a class="hbtn solid" href="#">Book a seat</a>
+    </nav>
+  </header>
+
+  <div class="hero-c">
+    <span class="kick">Lagos Water Transit — since 2026</span>
+    <h1>Cross the lagoon.<br/><span class="it">Thirty-five minutes,</span><br/>guaranteed seat.</h1>
+
+    <!-- top-down vessel -->
+    <div class="vessel-wrap">
+      <svg viewBox="0 0 340 120" fill="none">
+        <ellipse cx="170" cy="60" rx="150" ry="46" stroke="#A8CDD9" stroke-opacity=".25" stroke-dasharray="3 7"/>
+        <ellipse cx="170" cy="60" rx="112" ry="34" stroke="#A8CDD9" stroke-opacity=".35" stroke-dasharray="2 6"/>
+        <path d="M96 60 Q170 20 244 60 Q170 100 96 60Z" fill="#123B4E" stroke="#A8CDD9" stroke-width="1.4"/>
+        <path d="M120 60 Q170 36 220 60 Q170 84 120 60Z" fill="#1A5069" stroke="#C6DEE7" stroke-width="1"/>
+        <rect x="158" y="48" width="24" height="24" rx="3" fill="#EAF4F8"/>
+        <rect x="163" y="53" width="14" height="14" rx="1.5" fill="#2E8E8E"/>
+        <circle cx="110" cy="60" r="3.5" fill="#EAF4F8"/>
+        <circle cx="230" cy="60" r="3.5" fill="#EAF4F8"/>
+        <path d="M52 60c8-3 16-3 24 0M264 60c8 3 16 3 24 0" stroke="#7FB6D4" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
+
+    <div class="edge">
+      <span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ikoyi · Lekki · Marina · Ikorodu
+      </span>
+      <span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        16 sailings today — Thu 12 Dec
+      </span>
+    </div>
+
+    <div class="cta-row">
+      <a class="cta" href="#book">Book a seat →</a>
+      <a class="cta ghost" href="#departures">Today's departures</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CORRIDORS + MAP ══════════ -->
+<section>
+  <div class="shead">
+    <span class="kick">May — always · Africa/Lagos</span>
+    <h2>Three corridors,<br/><span class="it">one lagoon</span></h2>
+  </div>
+
+  <div class="mapwrap">
+    <!-- stylised lagoon chart -->
+    <svg class="lagoon-map" viewBox="0 0 1100 420" fill="none" style="background:linear-gradient(180deg,#F2F7F9,#E8F1F5);border:1px solid var(--line);border-radius:14px">
+      <!-- water -->
+      <path d="M60 260 C160 200 260 230 340 200 C430 166 500 190 580 160 C660 130 760 150 850 130 C940 110 1020 140 1060 120 L1060 380 L60 380 Z" fill="#BFD9E8" opacity=".8"/>
+      <path d="M60 290 C180 250 300 270 420 240 C540 210 660 230 780 200 C880 176 990 190 1060 170 L1060 380 L60 380 Z" fill="#A9CDE0" opacity=".7"/>
+      <!-- land contours -->
+      <path d="M60 120 C200 90 320 110 460 80 C600 50 760 70 900 50 C980 40 1030 50 1060 40" stroke="#D8E3E9" stroke-width="1.5" fill="none"/>
+      <path d="M60 150 C220 120 360 140 500 110 C640 80 800 100 940 80" stroke="#E2EBEF" stroke-width="1.5" fill="none"/>
+      <!-- corridors -->
+      <path d="M300 300 C360 260 420 250 470 235" stroke="#2E8E8E" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M470 235 C560 215 640 205 720 190" stroke="#C2863A" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M470 235 C560 235 640 245 700 260" stroke="#4A8EBB" stroke-width="2" stroke-dasharray="6 5"/>
+      <!-- terminals -->
+      <g font-family="JetBrains Mono" font-size="11" fill="#3E5A68">
+        <circle cx="300" cy="300" r="5" fill="#0E5E62"/><text x="286" y="326">FALOMO</text>
+        <circle cx="470" cy="235" r="5" fill="#0E5E62"/><text x="448" y="220">MARINA</text>
+        <circle cx="720" cy="190" r="5" fill="#0E5E62"/><text x="700" y="176">IKORODU</text>
+        <circle cx="700" cy="262" r="5" fill="#0E5E62"/><text x="682" y="288">BADORE</text>
+        <circle cx="560" cy="298" r="5" fill="#0E5E62"/><text x="540" y="326">LEKKI P1</text>
+      </g>
+      <text x="600" y="340" font-family="Playfair Display" font-style="italic" font-size="26" fill="#7FA9BC">Lagos Lagoon</text>
+      <!-- scale -->
+      <g font-family="JetBrains Mono" font-size="10" fill="#7FA9BC">
+        <path d="M80 395h60M80 391v8M140 391v8" stroke="#7FA9BC" stroke-width="1"/>
+        <text x="82" y="385">≈ 5 NM</text>
+      </g>
+      <text x="80" y="70" font-family="JetBrains Mono" font-size="10" fill="#9FB8C4" letter-spacing="2">N 6°26' — E 3°24'</text>
+    </svg>
+
+    <div class="corr-cards">
+      <div class="ccard">
+        <div class="num"><b>35</b><span>min crossing</span><span class="meta">LINE A</span></div>
+        <h3>Ikoyi ↔ Lekki</h3>
+        <p>The commuter shuttle — Falomo Jetty to Lekki Phase 1, every 90 minutes through rush hour.</p>
+        <span class="line-pill"><i style="background:#2E8E8E"></i>Next 09:30 · ₦2,000</span>
+      </div>
+      <div class="ccard">
+        <div class="num"><b>55</b><span>min crossing</span><span class="meta">LINE B</span></div>
+        <h3>Marina ↔ Ikorodu</h3>
+        <p>The long run east up the lagoon — hourly service, the busiest corridor on the network.</p>
+        <span class="line-pill"><i style="background:#C2863A"></i>Next 12:00 · ₦1,500</span>
+      </div>
+      <div class="ccard">
+        <div class="num"><b>45</b><span>min crossing</span><span class="meta">LINE C</span></div>
+        <h3>Marina ↔ Badore</h3>
+        <p>The Ajah connection — hourly, weather permitting. Notices pushed before you leave home.</p>
+        <span class="line-pill"><i style="background:#4A8EBB"></i>Next 13:00 · ₦1,800</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DEPARTURES ══════════ -->
+<section id="departures">
+  <div class="shead">
+    <span class="kick">Thursday 12 December</span>
+    <h2>Today's <span class="it">departures</span></h2>
+  </div>
+  <div class="dep">
+    <div class="drow">
+      <span class="dtime">09:30</span>
+      <div class="ddest">Lekki Phase 1<small>from Falomo · MV Island Breeze</small></div>
+      <span class="dves">LINE A · 60 SEATS</span>
+      <span class="dstat st-bd"><span class="it">Boarding</span></span>
+      <span class="dfare">₦2,000</span>
+      <a class="dbook" href="#">Book →</a>
+    </div>
+    <div class="drow">
+      <span class="dtime">11:00</span>
+      <div class="ddest">Lekki Phase 1<small>from Falomo · MV Lagoon Star</small></div>
+      <span class="dves">LINE A · 60 SEATS</span>
+      <span class="dstat st-sc"><span class="it">Scheduled</span></span>
+      <span class="dfare">₦2,000</span>
+      <a class="dbook" href="#">Book →</a>
+    </div>
+    <div class="drow">
+      <span class="dtime">12:00</span>
+      <div class="ddest">Ikorodu<small>from Marina · MV Lagoon Star</small></div>
+      <span class="dves">LINE B · 80 SEATS</span>
+      <span class="dstat st-sc"><span class="it">Scheduled</span></span>
+      <span class="dfare">₦1,500</span>
+      <a class="dbook" href="#">Book →</a>
+    </div>
+    <div class="drow">
+      <span class="dtime">13:00</span>
+      <div class="ddest">Marina<small>from Badore · MV Coral Queen</small></div>
+      <span class="dves">LINE C · 60 SEATS</span>
+      <span class="dstat st-sc"><span class="it">Scheduled</span></span>
+      <span class="dfare">₦1,800</span>
+      <a class="dbook" href="#">Book →</a>
+    </div>
+    <div class="drow">
+      <span class="dtime" style="color:var(--line2);text-decoration:line-through">15:30</span>
+      <div class="ddest" style="color:var(--ink-soft)">Badore<small>from Marina · weather advisory — refunds issued</small></div>
+      <span class="dves">LINE C</span>
+      <span class="dstat st-cn"><span class="it">Cancelled</span></span>
+      <span class="dfare" style="color:var(--line2)">₦1,800</span>
+      <a class="dbook off">—</a>
+    </div>
+    <div class="drow">
+      <span class="dtime">16:45</span>
+      <div class="ddest">Falomo, Ikoyi<small>from Lekki P1 · MV Island Breeze</small></div>
+      <span class="dves">LINE A · 60 SEATS</span>
+      <span class="dstat st-sc"><span class="it">Scheduled</span></span>
+      <span class="dfare">₦2,000</span>
+      <a class="dbook" href="#">Book →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ NOTICE ══════════ -->
+<section>
+  <div class="notc">
+    <span class="kicker">Service advisory</span>
+    <h3>Afternoon runs on Line A<br/>may drift <span class="it">ten minutes</span></h3>
+    <p>Increased harbor traffic near Five Cowrie through the evening peak. Boarding still closes five minutes before departure — arrive early, and watch this space.</p>
+    <a href="#">All service notices</a>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="foot">
+    <span class="wm">Lagoonline</span>
+    <div class="foot-cols">
+      <div>
+        <h5>Operator</h5>
+        <p>Licensed water transit on the Lagos Lagoon.<br/>RC 1234567 · LWTA corridor partner.<br/>support@lagoonline.dev</p>
+      </div>
+      <div>
+        <h5>Service</h5>
+        <ul><li><a href="#">Timetable</a></li><li><a href="#">Fares</a></li><li><a href="#">Notices</a></li><li><a href="#">Terminals</a></li></ul>
+      </div>
+      <div>
+        <h5>Passengers</h5>
+        <ul><li><a href="#">My booking</a></li><li><a href="#">Refunds</a></li><li><a href="#">Help</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Staff sign-in</a></li><li><a href="#">Press kit</a></li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 LAGOONLINE FERRIES LTD — LAGOS</span>
+    <span>POWERED BY WATERWAY</span>
+  </div>
+</footer>
+
+</body>
+</html>

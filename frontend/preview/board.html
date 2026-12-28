@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ops board — Waterway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --deep:#0B2A3F; --deep2:#0E3A52;
+    --paper:#FBFAF7; --canvas:#F3F1EB; --card:#FFFFFF;
+    --ink:#10212E; --ink-soft:#5B7180; --line:#DDE6EB; --line2:#C9D6DE;
+    --foam:#A8CDD9; --teal:#2E8E8E; --gold:#C29B5C;
+    --amber:#D99A3D; --red:#D45B4E; --green:#3F9E6E;
+    --indigo:#6B70B8; --sky:#4A8EBB; --grey:#8A9488;
+    --side-txt:#9CB8C4; --side-dim:#54707D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--canvas);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px}
+  .it{font-family:"Playfair Display",serif;font-style:italic;font-weight:500}
+  .mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+  a{text-decoration:none;color:inherit}
+  svg{display:block}
+  button{font-family:inherit;cursor:pointer;background:none;border:none}
+
+  .shell{display:grid;grid-template-columns:224px 1fr;min-height:100vh}
+
+  /* ══ sidebar — deep water ══ */
+  .side{background:linear-gradient(170deg,var(--deep2),var(--deep) 60%);color:var(--side-txt);
+    display:flex;flex-direction:column;position:relative}
+  .side::before{content:"";position:absolute;inset:0;opacity:.3;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.01 0.016' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.22 0 0 0 0 0.30 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23w)'/%3E%3C/svg%3E")}
+  .side > *{position:relative}
+  .side .brand{padding:22px 20px 18px;border-bottom:1px solid rgba(168,205,217,.14)}
+  .side .brand .n{font-family:"Playfair Display";font-style:italic;font-weight:500;font-size:21px;color:#EAF4F8}
+  .side .brand .v{font-family:"JetBrains Mono";font-size:9.5px;color:var(--side-dim);letter-spacing:.14em;margin-top:4px}
+  .side .grp{padding:18px 20px 6px;font-family:"JetBrains Mono";font-size:9.5px;font-weight:600;letter-spacing:.22em;color:var(--side-dim);text-transform:uppercase}
+  .navi{display:flex;align-items:center;gap:11px;padding:7px 20px;font-size:13.5px;color:var(--side-txt);position:relative}
+  .navi:hover{color:#EAF4F8}
+  .navi.on{color:#fff}
+  .navi.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;background:var(--foam)}
+  .navi svg{color:var(--side-dim);flex:none}
+  .navi.on svg,.navi:hover svg{color:var(--foam)}
+  .navi .cnt{margin-left:auto;font-family:"JetBrains Mono";font-size:10px;font-weight:600;color:var(--amber)}
+  .side .foot{margin-top:auto;padding:16px 20px;border-top:1px solid rgba(168,205,217,.14);font-family:"JetBrains Mono";font-size:10px;color:var(--side-dim);letter-spacing:.06em}
+  .side .foot b{color:var(--side-txt);display:block;font-weight:500;margin-bottom:3px;letter-spacing:.04em}
+
+  /* ══ topbar ══ */
+  .main{display:flex;flex-direction:column;min-width:0}
+  .top{height:54px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:10}
+  .op-sw{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:14px}
+  .op-sw em{font-family:"Playfair Display";font-style:italic;font-weight:600;font-size:16px}
+  .op-sw svg{color:var(--ink-soft)}
+  .op-sw .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .cmdk{display:flex;align-items:center;gap:9px;color:var(--ink-soft);border-bottom:1px solid var(--line2);padding:7px 2px;font-size:13px;width:230px}
+  .cmdk kbd{margin-left:auto;font-family:"JetBrains Mono";font-size:10px;color:var(--ink-soft)}
+  .top .sp{flex:1}
+  .conn{display:flex;align-items:center;gap:7px;font-family:"JetBrains Mono";font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+  .conn .d{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .ticon{position:relative;width:32px;height:32px;display:grid;place-items:center;color:var(--ink-soft)}
+  .ticon .u{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);border:1.5px solid var(--paper)}
+  .avatar{width:30px;height:30px;border-radius:50%;background:var(--deep2);color:#EAF4F8;display:grid;place-items:center;font-size:11px;font-weight:600}
+
+  /* ══ page ══ */
+  .page{padding:26px 30px;max-width:1420px}
+  .ph{display:flex;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .ph h1{font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .ph h1 .it{font-size:23px;color:var(--teal)}
+  .ph .sub{font-family:"JetBrains Mono";font-size:11px;color:var(--ink-soft);letter-spacing:.1em}
+  .ph .right{margin-left:auto;display:flex;align-items:center;gap:16px}
+  .refresh{font-family:"JetBrains Mono";font-size:10.5px;color:var(--ink-soft);letter-spacing:.08em;display:flex;align-items:center;gap:7px}
+  .refresh svg{animation:spin 1.8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .newtrip{font-size:12.5px;font-weight:600;color:#fff;background:var(--deep);border-radius:999px;padding:9px 18px;display:flex;align-items:center;gap:7px}
+  .newtrip:hover{background:var(--deep2)}
+
+  .filters{display:flex;gap:22px;margin:16px 0 20px;border-bottom:1px solid var(--line)}
+  .fchip{font-size:12.5px;font-weight:600;color:var(--ink-soft);padding:9px 2px;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:7px;align-items:baseline}
+  .fchip .n{font-family:"JetBrains Mono";font-size:10.5px;opacity:.6}
+  .fchip:hover{color:var(--ink)}
+  .fchip.on{color:var(--ink);border-bottom-color:var(--teal)}
+
+  /* ══ trip cards ══ */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:18px}
+  .trip{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .trip.alerted{border-color:#EBB8B1}
+  .trip .head{display:flex;padding:18px 20px 14px;gap:14px}
+  .trip .hmain{flex:1;min-width:0}
+  .trip .rname{font-size:15.5px;font-weight:600}
+  .trip .rname small{display:block;font-weight:400;color:var(--ink-soft);font-size:12px;margin-top:3px}
+  .trip .times{text-align:right}
+  .trip .times .dep{font-family:"JetBrains Mono";font-size:18px;font-weight:600}
+  .trip .times .arr{font-family:"JetBrains Mono";font-size:10.5px;color:var(--ink-soft);margin-top:2px}
+  .trip .body{padding:0 20px 18px;display:flex;flex-direction:column;gap:11px}
+
+  .stat{font-size:14px}
+  .stat .it{font-size:15px}
+  .st-bd{color:var(--amber)} .st-sc{color:var(--sky)} .st-dp{color:var(--indigo)}
+  .st-ar{color:var(--teal)} .st-cn{color:var(--red)} .st-cl{color:var(--grey)}
+
+  .cap{display:flex;align-items:center;gap:12px;font-family:"JetBrains Mono";font-size:11px;color:var(--ink-soft)}
+  .cap .bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+  .cap .bar i{display:block;height:100%;background:var(--teal)}
+
+  .ready{display:flex;gap:16px;padding:9px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rd{display:flex;align-items:center;gap:6px;font-family:"JetBrains Mono";font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .rd .d{width:6px;height:6px;border-radius:50%}
+  .rd.ok{color:var(--green)} .rd.ok .d{background:var(--green)}
+  .rd.no{color:var(--red)} .rd.no .d{background:var(--red)}
+
+  .alertbox{display:flex;align-items:center;gap:9px;color:var(--red);font-size:13px;font-weight:500}
+  .alertbox .d{width:7px;height:7px;border-radius:50%;background:var(--red);animation:blink 1.3s steps(2) infinite}
+  @keyframes blink{50%{opacity:.2}}
+
+  .kv{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:10.5px;color:var(--ink-soft);letter-spacing:.03em}
+  .kv b{color:var(--ink);font-weight:500}
+
+  .acts{display:flex;gap:10px;margin-top:2px}
+  .act{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:600;border-radius:999px;padding:10px;transition:.15s}
+  .act-pri{background:var(--deep);color:#fff}
+  .act-pri:hover{background:var(--deep2)}
+  .act-red{background:#fff;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--red)}
+  .act-red:hover{background:#FBF1EF}
+  .act-sec{background:#fff;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink)}
+  .act-sec:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .act-ghost{color:var(--ink-soft)}
+  .act-ghost:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- sidebar -->
+  <aside class="side">
+    <div class="brand"><div class="n">Waterway</div><div class="v">OPERATIONS · v0.1</div></div>
+    <div class="grp">Today</div>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+    <a class="navi on" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg>Ops board</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>Boarding</a>
+    <div class="grp">Operations</div>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9-.5 2.5-1M4 18l1.2-9h13.6L20 18"/><path d="M12 9V4l-4 1"/></svg>Trips</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2"/></svg>Bookings</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="2" width="8" height="4"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h6"/></svg>Manifests</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/></svg>Monitoring<span class="cnt">1</span></a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg>Incidents</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Notices</a>
+    <div class="grp">Money</div>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M18 12h.01M8 16h8"/></svg>Tills</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Refunds</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>Reports</a>
+    <div class="grp">Fleet & network</div>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4z"/><path d="M21 18 12 2v16"/></svg>Vessels</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Crew</a>
+    <div class="grp">Safety & sync</div>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Checklists</a>
+    <a class="navi" href="#"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Devices</a>
+    <div class="foot"><b>LAGOONLINE FERRIES</b>api/v1 · africa/lagos</div>
+  </aside>
+
+  <!-- main -->
+  <div class="main">
+    <div class="top">
+      <span class="op-sw"><span class="dot"></span><em>Lagoonline</em>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span>
+      <span class="cmdk">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Search trips, bookings… <kbd>⌘K</kbd></span>
+      <span class="sp"></span>
+      <span class="conn"><span class="d"></span>Online</span>
+      <span class="ticon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="u"></span></span>
+      <span class="avatar">AO</span>
+    </div>
+
+    <div class="page">
+      <div class="ph">
+        <h1>Ops <span class="it">board</span></h1>
+        <span class="sub">THU 12 DEC · AFRICA/LAGOS</span>
+        <span class="right">
+          <span class="refresh"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>AUTO-REFRESH 12S</span>
+          <button class="newtrip">+ New trip</button>
+        </span>
+      </div>
+
+      <div class="filters">
+        <button class="fchip on">All <span class="n">6</span></button>
+        <button class="fchip">Boarding <span class="n">1</span></button>
+        <button class="fchip">Scheduled <span class="n">2</span></button>
+        <button class="fchip">Live <span class="n">1</span></button>
+        <button class="fchip">Needs attention <span class="n">2</span></button>
+        <button class="fchip">Route ▾</button>
+      </div>
+
+      <div class="grid">
+
+        <!-- BOARDING -->
+        <div class="trip">
+          <div class="head">
+            <div class="hmain"><div class="rname">Falomo → Lekki P1<small>MV Island Breeze · Capt. Ade Okonkwo</small></div></div>
+            <div class="times"><div class="dep mono">09:30</div><div class="arr">→ 10:05</div></div>
+          </div>
+          <div class="body">
+            <span class="stat st-bd"><span class="it">Boarding</span> — 37 aboard</span>
+            <div class="cap"><span>46/60</span><div class="bar"><i style="width:77%"></i></div><span>77%</span></div>
+            <div class="ready">
+              <span class="rd ok"><span class="d"></span>Crew</span>
+              <span class="rd ok"><span class="d"></span>Checklist</span>
+              <span class="rd ok"><span class="d"></span>Vessel</span>
+              <span class="rd ok"><span class="d"></span>No holds</span>
+            </div>
+            <div class="acts">
+              <button class="act act-sec">Scan boarding</button>
+              <button class="act act-pri">Depart →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCHEDULED ready -->
+        <div class="trip">
+          <div class="head">
+            <div class="hmain"><div class="rname">Falomo → Lekki P1<small>MV Lagoon Star · Capt. Bisi Alade</small></div></div>
+            <div class="times"><div class="dep mono">11:00</div><div class="arr">→ 11:35</div></div>
+          </div>
+          <div class="body">
+            <span class="stat st-sc"><span class="it">Scheduled</span></span>
+            <div class="cap"><span>12/60</span><div class="bar"><i style="width:20%"></i></div><span>20%</span></div>
+            <div class="ready">
+              <span class="rd ok"><span class="d"></span>Crew</span>
+              <span class="rd ok"><span class="d"></span>Checklist</span>
+              <span class="rd ok"><span class="d"></span>Vessel</span>
+              <span class="rd ok"><span class="d"></span>No holds</span>
+            </div>
+            <div class="acts">
+              <button class="act act-ghost">Cancel</button>
+              <button class="act act-pri">Open boarding</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCHEDULED + hold -->
+        <div class="trip">
+          <div class="head">
+            <div class="hmain"><div class="rname">Badore → Marina<small>MV Coral Queen · Capt. Emeka Obi</small></div></div>
+            <div class="times"><div class="dep mono">13:00</div><div class="arr">→ 13:45</div></div>
+          </div>
+          <div class="body">
+            <span class="stat st-sc"><span class="it">Scheduled</span> — departure blocked</span>
+            <div class="cap"><span>57/60</span><div class="bar"><i style="width:95%"></i></div><span>95%</span></div>
+            <div class="ready">
+              <span class="rd ok"><span class="d"></span>Crew</span>
+              <span class="rd no"><span class="d"></span>Checklist</span>
+              <span class="rd ok"><span class="d"></span>Vessel</span>
+              <span class="rd no"><span class="d"></span>1 hold</span>
+            </div>
+            <div class="kv"><span>HOLD — LIFE-JACKET COUNT SHORT ×2</span><b>safety · 08:12</b></div>
+            <div class="acts">
+              <button class="act act-ghost">Cancel</button>
+              <button class="act act-sec" style="flex:2">Resolve hold to board</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEPARTED + OVERDUE -->
+        <div class="trip alerted">
+          <div class="head">
+            <div class="hmain"><div class="rname">Marina → Ikorodu<small>MV Harbor Light · Capt. Femi Bakare</small></div></div>
+            <div class="times"><div class="dep mono">10:15</div><div class="arr">→ 11:10</div></div>
+          </div>
+          <div class="body">
+            <span class="stat st-dp"><span class="it">Departed</span></span>
+            <div class="cap"><span>80/80</span><div class="bar"><i style="width:100%;background:var(--grey)"></i></div><span>FULL</span></div>
+            <div class="alertbox"><span class="d"></span>Overdue — no check-in for 42 min</div>
+            <div class="kv"><span>LAST CHECK-IN · ELEGUSHI BEND</span><b>10:31</b></div>
+            <div class="acts">
+              <button class="act act-sec">Check-ins</button>
+              <button class="act act-red">Acknowledge</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARRIVED -->
+        <div class="trip">
+          <div class="head">
+            <div class="hmain"><div class="rname">Ikorodu → Marina<small>MV Lagoon Star · Capt. Bisi Alade</small></div></div>
+            <div class="times"><div class="dep mono">07:45</div><div class="arr">→ 08:40</div></div>
+          </div>
+          <div class="body">
+            <span class="stat st-ar"><span class="it">Arrived</span> 08:37</span>
+            <div class="cap"><span>74/80</span><div class="bar"><i style="width:92%"></i></div><span>93%</span></div>
+            <div class="kv"><span>BOARDED 74 · MANIFEST V1</span><b>AWAITING CLOSEOUT</b></div>
+            <div class="acts">
+              <button class="act act-sec">Manifest</button>
+              <button class="act act-pri">Close trip</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CANCELLED -->
+        <div class="trip" style="opacity:.65">
+          <div class="head">
+            <div class="hmain"><div class="rname" style="color:var(--ink-soft)">Marina → Badore<small>MV Harbor Light · Capt. Femi Bakare</small></div></div>
+            <div class="times"><div class="dep mono" style="text-decoration:line-through;color:var(--ink-soft)">15:30</div><div class="arr">→ 16:15</div></div>
+          </div>
+          <div class="body">
+            <span class="stat st-cn"><span class="it">Cancelled</span> — weather</span>
+            <div class="kv"><span>9 BOOKINGS · REFUNDS AUTO-ISSUED</span><b>09:05 · ADA.O</b></div>
+            <div class="acts">
+              <button class="act act-sec" style="flex:2">View affected bookings</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

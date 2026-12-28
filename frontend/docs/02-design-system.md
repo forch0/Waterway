@@ -1,111 +1,113 @@
 # 02 — Design System
 
-Maritime identity: deep water, signal colors, editorial typography.
-Two moods — the public site is bright and editorial; the portal is a
-dense instrument panel (light default, dark mode available).
+**Editorial marine.** The register is a yacht-club yearbook, not a SaaS
+dashboard: deep-water photography-grade surfaces, paper-white content
+sections, serif-italic accents, hairline rules, cartographic details.
+Both surfaces share it — the public site leads with it, the portal keeps
+it restrained (instrument panel, not brochure).
 
 ## Color tokens
 
-### Brand core (all surfaces)
+### Brand core
 
 | Token | Hex | Role |
 |---|---|---|
-| `--water-950` | `#07212E` | Deepest navy — public footer, dark-mode canvas |
-| `--water-900` | `#0B3245` | Primary dark |
-| `--water-700` | `#0F5670` | Primary — links, primary buttons |
-| `--water-600` | `#12708C` | Hover state |
-| `--water-500` | `#1A8CA8` | Accent teal — charts, highlights |
-| `--water-300` | `#6FC3D5` | Soft accent — map water, decorative |
-| `--water-100` | `#DCEFF5` | Tint background — selected rows, info banners |
-| `--water-50`  | `#F2F9FC` | Page tint |
-| `--sand-500`  | `#C89B5A` | Warm accent — badges, local-craft touches |
-| `--sand-100`  | `#F7F0E4` | Secondary tint — marketing sections |
+| `--deep-900` | `#0B2A3F` | Hero canvas, sidebar, footer, primary buttons |
+| `--deep-800` | `#0E3A52` | Deep secondary, avatar fills |
+| `--deep-700` | `#11455F` | Deep highlight |
+| `--foam` | `#A8CDD9` | Hero accents, italic-highlight text on dark, sidebar active marker |
+| `--mist` | `#EAF2F6` | Soft light text on deep |
+| `--sky` | `#7FB6D4` | Decorative water detail |
+| `--paper` | `#FBFAF7` | Content canvas |
+| `--canvas` | `#F3F1EB` | Portal background |
+| `--ink` | `#10212E` | Body text on paper |
+| `--ink-soft` | `#5B7180` | Secondary text |
+| `--line` | `#DDE6EB` | Hairlines |
+| `--line2` | `#C9D6DE` | Stronger hairline |
+| `--gold` | `#C29B5C` | Premium accent (membership/marking touches) |
+| `--teal` | `#2E8E8E` | Functional accent — links, active filters, corridor Line A |
 
-Neutrals: Tailwind `slate` scale. Canvas `#F8FAFB`, cards `#FFFFFF`,
-borders `slate-200/60`.
+### Water texture
+
+Procedural — SVG `feTurbulence` noise layer (`fractalNoise`,
+`baseFrequency 0.009/0.014`, 4 octaves) at ~50% opacity over the deep
+gradient. Used on the hero, portal sidebar, and footer. No stock photos
+required for v1; real photography may replace it later behind the same
+`--water-texture` slot.
 
 ### Semantic status — fixed vocabulary (mirrors backend enums)
 
-| Domain state | Token | Visual |
-|---|---|---|
-| trip `scheduled` | `sky-600` | outlined badge |
-| trip `boarding` | `amber-600` | filled + gentle pulse (live) |
-| trip `departed` | `indigo-600` | filled |
-| trip `arrived` | `teal-600` | filled |
-| trip `closed` | `slate-500` | muted filled |
-| trip `cancelled` | `red-600` | muted outline + strikethrough time |
-| payment `initiated` | `slate-500` | outline |
-| payment `settled` | `emerald-600` | filled |
-| payment `refunded` | `orange-600` | filled |
-| payment `failed` / `abandoned` | `red-600` / `slate-500` | outline |
-| checklist `passed` | `emerald-600` | check |
-| checklist `failed` / hold | `red-600` | alert |
-| alert `open` | `red-600` | pulse + count |
-| alert `acknowledged` | `amber-600` | solid |
-| alert `resolved` | `emerald-600` | check |
-| incident `reported` | `amber-600` | flag |
-| incident `verified` | `sky-600` | badge-check |
-| incident `resolved` | `emerald-600` | check |
-| notice `active` | `emerald-600` | filled |
-| notice `expired` / `draft` | `slate-500` / `sky-600` | muted |
-| sync `queued` / `synced` / `conflict` | `amber` / `emerald` / `red` | dots |
+Rendered as *italic serif words* on light surfaces (never filled pills),
+colored squares/dots only in dense ops contexts:
 
-Severity ladder (alerts/incidents): `info`=sky, `warning`=amber,
-`critical`=red. Never use red for anything but `critical` and `failed`.
+| Domain state | Token | Notes |
+|---|---|---|
+| trip `boarding` | `amber #D99A3D` | + blinking indicator |
+| trip `scheduled` | `sky #4A8EBB` | |
+| trip `departed` | `indigo #6B70B8` | |
+| trip `arrived` | `teal #2E8E8E` | |
+| trip `closed` | `grey #8A9488` | |
+| trip `cancelled` | `red #D45B4E` | + strikethrough time |
+| payment `settled` | `green #3F9E6E` | |
+| payment `refunded` | `amber` | |
+| payment `failed` | `red` | |
+| alert `open` | `red` | pulse |
+| alert `acknowledged` | `amber` | |
+| alert `resolved` | `green` | |
+| checklist `passed`/`failed` | `green`/`red` | |
+| sync `queued`/`synced`/`conflict` | `amber`/`green`/`red` | |
 
 ### White-label theming
 
-`OperatorBranding` supplies `primary_color`, `secondary_color`, `logo`,
-`favicon`, `support_email`. Applied as a CSS-variable override on
-`--brand-*` tokens — the public storefront picks it up at runtime from
-`GET /api/v1/public/operators/<slug>` (branding payload); the portal
-uses the active operator's brand for the sidebar logo + accent only.
-Components reference `--brand-*` (alias of `--water-*` by default),
-never hard-coded hex. Contrast guard: if brand primary fails WCAG AA on
-white, fall back to `--water-700` for text uses (logo/fills still honor
-the brand).
+`OperatorBranding` → CSS-var overrides: `--brand-deep` (hero/sidebar/
+buttons), `--brand-accent` (links, italic highlights). Defaults are
+`--deep-900`/`--teal`. The public storefront applies them at runtime;
+portal uses brand color only for the sidebar wordmark block + accents.
+Contrast guard: brand colors failing WCAG AA on paper fall back for
+text uses.
 
 ## Typography
 
 | Use | Font | Notes |
 |---|---|---|
-| UI / marketing | **Inter** (400/500/600/700) | `font-feature-settings: "cv11","ss01"` |
-| Display (public hero/headlines) | **Sora** | geometric, pairs with Inter |
-| Numeric/mono | **JetBrains Mono** or Inter `tabular-nums` | refs, times, ₦ amounts, QR payloads |
+| Body / UI | **Inter** 400/500/600 | `font-feature-settings:"cv11"` |
+| Display + accents | **Playfair Display** 500/600 + *italic* | headlines mix roman + italic words; statuses as italic serif |
+| Mono | **JetBrains Mono** 400/500/600 | times, refs, ₦ amounts, kickers (uppercase, `letter-spacing:.15–.28em`) |
 
-Scale (rem): `12/13` captions · `14` body-dense (portal tables) · `16`
-body (public) · `20` card titles · `24` page titles · `32/40/56` display.
-Line-height 1.5 body, 1.2 headings. All money and times use
-`tabular-nums`. Currency: `₦` + thousands separators via
-`<MoneyText>` (kobo → ₦).
+Scale: kickers `11px` mono uppercase · captions `12` · body `14–16` ·
+card titles `16` · page titles `22` (roman + italic accent word) ·
+display `clamp(34–84px)` roman + italic mix · stat numerals Playfair
+italic `52px`.
+
+Rules: headline italics on the *functional* word ("Today's *departures*",
+"Ops *board*", "*thirty-five* minutes"); kickers always mono; all times/
+money/refs tabular mono.
 
 ## Spacing, radius, elevation
 
-- Spacing: 4px base — portal density `13–14px` text, `8px` control gaps;
-  public `16px` text, `12px` control gaps
-- Radius: `6` inputs/buttons · `10` cards · `16` modals · `full` chips
-- Elevation: flat-first design; `shadow-sm` cards, `shadow-md` popovers,
-  `shadow-lg` modals — no heavy shadows
-- Focus: `2px` `--water-500` ring, always visible (a11y)
+- Spacing generous on public (sections `96px` apart), denser portal
+- Radius: `999px` pills (buttons) · `14px` cards · `8px` inputs — soft
+  but never bubbly; no zero-radius brutalism
+- Elevation: border-first (`1px --line`); one soft shadow for
+  overlapping cards `0 18px 40px -18px rgba(16,33,46,.14)`
+- Rules: hairlines over heavy borders — tables use `1px var(--line)`
+  rows only
 
 ## Motion
 
-- Durations: `120ms` hovers · `200ms` reveals · `300ms` page transitions
-- Easing: `ease-out` in, `ease-in-out` move
-- `framer-motion` for: page fade/slide, list stagger on dashboards,
-  scan-success flash on the boarding screen
-- `prefers-reduced-motion`: all animation collapses to opacity fades
-- Live indicators (boarding trip, open alert) = CSS pulse on badge dot
+- `150–250ms` ease-out fades/slides; staggered card reveals
+- Status "blinking" = stepped opacity (departure-board energy):
+  `steps(2) 1.1–1.3s`
+- `prefers-reduced-motion` → opacity fades only
 
-## Dark mode
+## Dark surfaces
 
-Portal supports `light`/`dark`/`system` (persisted per user). Dark
-canvas `--water-950`, surfaces `slate-900`, status colors shift +100
-lightness. Public site stays light-only — white-label brand colors are
-specified against light surfaces.
+Deep surfaces are *always* the marine texture — the portal has no
+light↔dark theme switch; sidebar is deep-water by design, content is
+paper. Public site stays light-first.
 
-## Density modes
+## Voice
 
-Portal tables ship `comfortable` and `compact` — `compact` for
-dispatch/manifest surfaces (28px rows). Toggle in the user menu,
-persisted per user.
+Editorial, unhurried, slightly literary: "Cross the lagoon. Thirty-five
+minutes, guaranteed seat." Sentence case body; kickers uppercase mono;
+no exclamation marks.
