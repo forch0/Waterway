@@ -25,6 +25,49 @@ Django 5 / DRF · PostgreSQL · Celery + Redis · Docker · 148 tests · CI-gree
 
 ---
 
+## What it does — the feature surface
+
+Everything below is implemented, tested, and exposed over the API — not a
+roadmap:
+
+- **Operations & dispatch** — routes, terminals, schedule patterns that
+  materialize into trips; vessel/crew assignment with overlap-conflict
+  prevention; a role-gated trip state machine where every transition is
+  audited
+- **Booking & ticketing** — guest checkout (no passenger account), multi-ticket
+  bookings, counter-assisted sales, cancellations/changes/resends, per-trip
+  sales cutoffs, fares by passenger category, **cryptographically signed QR
+  tickets**
+- **Boarding & manifests** — scan/search validation, duplicate-boarding
+  prevention, capacity enforced at booking *and* boarding layers, manifests
+  versioned and locked at departure with audited corrections
+- **Payments & reconciliation** — pluggable provider architecture,
+  idempotent replay-resistant webhooks, refunds with approval workflow,
+  **cash sessions**: counter shifts with expected-vs-counted variance —
+  fraud control for cash-heavy terminals
+- **Safety management** — configurable pre-departure checklists, mandatory
+  checks that **block dispatch** until an authorized role resolves them,
+  defect reporting → automatic maintenance hold, corrective actions tracked
+  to closure
+- **Security & trip accountability** — departure/arrival confirmation and
+  en-route check-ins (web **and SMS** for feature-phone crews), overdue-trip
+  detection, human-in-the-loop escalation to pre-authorized contacts,
+  restricted incident reporting separating verified facts from unconfirmed
+  reports
+- **Offline-first terminals** — registered devices download encrypted,
+  versioned, expiring manifests; boarding validates fully offline via signed
+  payloads; queued events sync with client idempotency keys; device
+  revocation invalidates cached manifests
+- **White-label multi-tenancy** — per-operator branding (logo, palette,
+  subdomain/custom domain), jurisdiction data (document types, regions,
+  regulators) as configuration not code, strict tenant isolation at the
+  data layer
+- **Notifications & reporting** — branded email/SMS/WhatsApp templates with
+  delivery tracking and fallback, quiet-content rules on lock screens,
+  sales/reconciliation/utilization/safety reports, append-only audit trail
+
+---
+
 ## The five problems worth reading about
 
 ### 1. Race-safe capacity — zero overbooking, ever
@@ -192,22 +235,6 @@ registry — the multi-worker limitation is admitted in ADR-0008.
 | ruff | Lint + format |
 | `pip-audit` | No known-vulnerable dependency ships |
 | Migration check | No missing migrations |
-
-## What I'd build next
-
-Honest about the gaps — a senior review would ask, so here are the answers:
-
-- **Live deployment** — the repo is one `fly.toml` / Railway config away;
-  the Dockerfile and prod settings already exist
-- **Load numbers** — a Locust run against booking-create would give a real
-  p95 figure for the README
-- **Observability depth** — in-process metrics are honest about their
-  single-process limit (ADR-0008); a real deploy adds a pushgateway or
-  OTel exporter
-- **Frontend** — the React client is fully specified in
-  [`frontend/docs/`](frontend/docs/) (14 documents: tokens, IA, all 56
-  routes, role views, component inventory, phased build plan) with
-  editorial-marine HTML previews in [`frontend/preview/`](frontend/preview/)
 
 ---
 
