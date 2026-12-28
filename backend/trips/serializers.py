@@ -40,7 +40,7 @@ class TripSerializer(serializers.ModelSerializer):
             "created_at",
         ]
 
-    def get_crew(self, trip):
+    def get_crew(self, trip) -> list[dict]:
         return [
             {
                 "id": a.crew_member_id,
@@ -50,7 +50,7 @@ class TripSerializer(serializers.ModelSerializer):
             for a in trip.crew_assignments.select_related("crew_member")
         ]
 
-    def get_readiness(self, trip):
+    def get_readiness(self, trip) -> list[str]:
         return trip.readiness_errors()
 
 

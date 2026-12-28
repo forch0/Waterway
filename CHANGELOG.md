@@ -8,6 +8,12 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- OpenAPI docs via drf-spectacular — `/api/docs/` (Swagger UI),
+  `/api/redoc/`, `/api/schema/`; 91 paths / 133 operations. Custom
+  `core.schema.WaterwayAutoSchema` discovers request/response
+  serializers from APIView method bodies via AST (the codebase
+  instantiates serializers inline rather than declaring
+  `serializer_class`) — full coverage without per-view annotations
 - Monorepo layout: all Django code under `backend/` (manage.py, config/,
   domain apps, tests, requirements, pyproject, Dockerfile, .env);
   `frontend/` stubbed for the upcoming React client. Root Makefile now

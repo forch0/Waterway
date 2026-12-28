@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "django.contrib.postgres",
     "corsheaders",
     "rest_framework",
+    "drf_spectacular",
     "django_filters",
     "django_otp",
     "django_otp.plugins.otp_totp",
@@ -173,6 +174,35 @@ REST_FRAMEWORK = {
         "sensitive": "20/minute",
     },
     "EXCEPTION_HANDLER": "core.exceptions.waterway_exception_handler",
+    "DEFAULT_SCHEMA_CLASS": "core.schema.WaterwayAutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Waterway API",
+    "DESCRIPTION": (
+        "Multi-tenant passenger water-transport platform — operators, "
+        "trips, bookings, payments, boarding, monitoring and offline sync. "
+        "Portal endpoints are session-authenticated and tenant-scoped by "
+        "operator; the public surface lives under /api/v1/public/."
+    ),
+    "VERSION": "0.1.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SCHEMA_PATH_PREFIX": "/api/v1",
+    "COMPONENT_SPLIT_REQUEST": True,
+    "SERVERS": [
+        {"url": "http://localhost:8001", "description": "local dev"},
+    ],
+    "TAGS": [
+        {"name": "auth", "description": "Sessions, MFA, sudo re-auth, invitations"},
+        {"name": "public", "description": "Unauthenticated passenger surface"},
+        {"name": "operators", "description": "Tenant registry & configuration"},
+        {"name": "trips", "description": "Dispatch state machine"},
+        {"name": "bookings", "description": "Bookings & tickets"},
+        {"name": "payments", "description": "Payments, refunds, cash sessions"},
+        {"name": "manifests", "description": "Versioned boarding manifests"},
+        {"name": "offline", "description": "Device sync — push/pull"},
+        {"name": "reporting", "description": "Sales, reconciliation, closeouts"},
+    ],
 }
 
 LOGGING = {
